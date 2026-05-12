@@ -1,0 +1,25 @@
+# Wrażliwe pliki konfiguracyjne
+config.php
+
+# Pliki backupowe
+*.backup
+*.bak
+*.old
+
+# Logi
+*.log
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+
+# Pliki edytora
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Pliki tymczasowe
+tmp/
+temp/

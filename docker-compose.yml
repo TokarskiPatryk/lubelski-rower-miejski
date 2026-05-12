@@ -1,0 +1,13 @@
+services:
+  rowery-app:
+    build: .
+    container_name: rowery-lublin
+    ports:
+      - "8099:80"
+    restart: unless-stopped
+    networks:
+      - rowery-network
+
+networks:
+  rowery-network:
+    driver: bridge

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rowery Miejskie - Lublin</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>🚴 Rowery Miejskie - Lublin</h1>
+            <p class="subtitle">System monitorowania dostępności i tras rowerów miejskich</p>
+        </header>
+        
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="chart">
+                📊 Wykres dostępności
+            </button>
+            <button class="tab-button" data-tab="map">
+                🗺️ Mapa tras
+            </button>
+        </nav>
+        
+        <main class="main-content">
+            <!-- Zakładka: Wykres dostępności -->
+            <section id="chart-tab" class="tab-content active">
+
+                <div class="chart-section">
+                    <h2 class="chart-title">Ostatnie 24 godziny</h2>
+                    <div id="chart24hMessage" class="message"></div>
+                    <div class="chart-wrapper"><canvas id="chart24h"></canvas></div>
+                    <div class="stats-grid" id="stats24hGrid"></div>
+                </div>
+
+                <div class="chart-section">
+                    <h2 class="chart-title">Ostatni tydzień</h2>
+                    <div id="chartWeekMessage" class="message"></div>
+                    <div class="chart-wrapper"><canvas id="chartWeek"></canvas></div>
+                    <div class="stats-grid" id="statsWeekGrid"></div>
+                </div>
+
+                <div class="chart-section">
+                    <h2 class="chart-title">Ostatni miesiąc</h2>
+                    <div id="chartMonthMessage" class="message"></div>
+                    <div class="chart-wrapper"><canvas id="chartMonth"></canvas></div>
+                    <div class="stats-grid" id="statsMonthGrid"></div>
+                </div>
+
+                <div class="chart-section">
+                    <h2 class="chart-title">Ostatni rok</h2>
+                    <div id="chartYearMessage" class="message"></div>
+                    <div class="chart-wrapper"><canvas id="chartYear"></canvas></div>
+                    <div class="stats-grid" id="statsYearGrid"></div>
+                </div>
+
+            </section>
+            
+            <!-- Zakładka: Mapa tras -->
+            <section id="map-tab" class="tab-content">
+                <div class="controls-panel">
+                    <div class="map-controls">
+                        <div class="input-group">
+                            <label for="bikeId">Wybierz rower:</label>
+                            <select id="bikeId" class="select-input">
+                                <option value="">Wybierz rower...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="period-buttons" id="periodButtons" style="display: none;">
+                        <button class="period-btn" data-period="week">Tydzień</button>
+                        <button class="period-btn" data-period="month">Miesiąc</button>
+                        <button class="period-btn" data-period="year">Rok</button>
+                    </div>
+                </div>
+                
+                <div id="mapMessage" class="message"></div>
+                
+                <div id="map" class="map-container"></div>
+                
+                <div id="mapInfo" class="map-info" style="display: none;"></div>
+                
+                <div class="map-legend">
+                    <h4>🗺️ Legenda mapy</h4>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-icon start"></div>
+                            <span>Punkt początkowy trasy</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon end"></div>
+                            <span>Punkt końcowy trasy</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon route"></div>
+                            <span>Punkt pośredni</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon station"></div>
+                            <span>Stacja rowerowa</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2025 System monitorowania rowerów miejskich - Lublin</p>
+        </footer>
+    </div>
+    
+    <script src="app.js?v=2"></script>
+</body>
+</html>
